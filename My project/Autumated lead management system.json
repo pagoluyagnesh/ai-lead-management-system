@@ -1,0 +1,592 @@
+{
+  "name": "Autumated lead management system",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "name"
+            },
+            {
+              "fieldLabel": "Email"
+            },
+            {
+              "fieldLabel": "phone number",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "service request"
+            },
+            {
+              "fieldLabel": "message"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -96,
+        144
+      ],
+      "id": "8206b931-e9c2-4bc0-9d6d-10a63b7e6731",
+      "name": "On form submission",
+      "webhookId": "9184abf5-2a2d-4a5f-b417-84cb9738dcfe"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "11iv1iPr4deYw4w8CG3EWN1gyTFrIMZ1ua8QUXqkKEas",
+          "mode": "list",
+          "cachedResultName": "new Ai",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11iv1iPr4deYw4w8CG3EWN1gyTFrIMZ1ua8QUXqkKEas/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11iv1iPr4deYw4w8CG3EWN1gyTFrIMZ1ua8QUXqkKEas/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message": "={{ $json.message }}",
+            "name": "={{ $json.name }}",
+            "email": "={{ $json.Email }}",
+            "number": "={{ $json['phone number'] }}",
+            "service request": "={{ $json['service request'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "number",
+              "displayName": "number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "service request",
+              "displayName": "service request",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        128,
+        144
+      ],
+      "id": "04b604ba-a122-4a7c-a0b3-93f450cc3b62",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "rAuJDSNTgz9hq3yy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "pagoluyagnesh123@gmail.com",
+        "subject": "Thank you for your sumission ",
+        "message": "Thank you for contacting us we have recived  you request and i will get back to soon",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        352,
+        144
+      ],
+      "id": "a9ddedd7-959d-4f35-b7b1-7c10931b5400",
+      "name": "Send a message",
+      "webhookId": "cdce753c-4309-4822-92e0-744793a3a74e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1jv8Fb32TVlXSgbq",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Classify this request into one category only:\n\nSales Lead\nSupport Request\nComplaint\nGeneral Inquiry\n\nRequest:\n{{ $json[\"service request\"] }}\n\nReturn only the category name.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        576,
+        144
+      ],
+      "id": "62dbec82-dea5-4054-bc6c-0c45f6ddca11",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1FA2peuthYifCaVKdcJ5KPPjAuuIBlX2yU940dl3lbLw",
+          "mode": "list",
+          "cachedResultName": "update",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1FA2peuthYifCaVKdcJ5KPPjAuuIBlX2yU940dl3lbLw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1FA2peuthYifCaVKdcJ5KPPjAuuIBlX2yU940dl3lbLw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Ai_update": "={{ $json.text }}"
+          },
+          "matchingColumns": [
+            "Ai_update"
+          ],
+          "schema": [
+            {
+              "id": "Ai_update",
+              "displayName": "Ai_update",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        144
+      ],
+      "id": "214608a1-37c1-4e87-9a81-c000333437a1",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "rAuJDSNTgz9hq3yy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Ai_update }}",
+                    "rightValue": "Sales Lead",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "c2c51e9f-fa21-4224-af7f-4f2e5823b652"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Sales Lead"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "c0a32453-c2c2-4ebb-bb42-5ce2cc7e0656",
+                    "leftValue": "={{ $json.Ai_update }}",
+                    "rightValue": "Support Request",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Support Request"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "53bc6f1f-bf1c-45b3-ac77-d92c0993f7df",
+                    "leftValue": "={{ $json.Ai_update }}",
+                    "rightValue": "Complaint",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Complaint"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b122c42c-d16e-4ac4-b315-a6639580a300",
+                    "leftValue": "={{ $json.Ai_update }}",
+                    "rightValue": "General Inquiry",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "General Inquiry"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1152,
+        112
+      ],
+      "id": "dd8b8787-ccef-477e-8ed1-e27722bf13ad",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "sendTo": " pagoluyagnesh123@gmail.com ",
+        "subject": "={{ $json.Ai_update }}",
+        "emailType": "text",
+        "message": "Workflow Test Successful",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1376,
+        -144
+      ],
+      "id": "d3be6428-a359-451b-abfc-3d8536ab38b3",
+      "name": "Send a message1",
+      "webhookId": "68606a9b-0cb8-459a-9432-f98c4a18f278",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1jv8Fb32TVlXSgbq",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": " pagoluyagnesh123@gmail.com ",
+        "subject": "={{ $json.Ai_update }}",
+        "emailType": "text",
+        "message": "Message: Thank you for contacting us. ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1376,
+        48
+      ],
+      "id": "cac279d1-5442-43e3-92cc-bafc6ceb617c",
+      "name": "Send a message2",
+      "webhookId": "5fb39ef7-784b-4e99-aee8-c782a4d9fa36",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1jv8Fb32TVlXSgbq",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "pagoluyagnesh123@gmail.com",
+        "subject": "={{ $json.Ai_update }}",
+        "emailType": "text",
+        "message": "Message: Thank you for contacting us. ✅",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1376,
+        240
+      ],
+      "id": "a176cc7d-6db0-4963-8fbb-331a390f316e",
+      "name": "Send a message3",
+      "webhookId": "e95ca3d0-3a97-4747-8c38-3d63e49dfac1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1jv8Fb32TVlXSgbq",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "pagoluyagnesh123@gmail.com",
+        "subject": "={{ $json.Ai_update }}",
+        "emailType": "text",
+        "message": "Message: Thank you for contacting us. ✅",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1376,
+        432
+      ],
+      "id": "b98f92c0-3d48-484e-bbf4-6e4280c8d867",
+      "name": "Send a message4",
+      "webhookId": "c4dc34c4-cbf1-4e42-b837-ee8b0419179b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1jv8Fb32TVlXSgbq",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "llama-3.3-70b-versatile",
+          "mode": "list",
+          "cachedResultName": "llama-3.3-70b-versatile"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        656,
+        368
+      ],
+      "id": "e5610439-7bf9-402e-a37d-0ca552372799",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "djM8wRwHn6mHqIYw",
+          "name": "OpenAI account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8fe014ee-37d5-4c65-b5b6-a4b0a6e59841",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e4b55a278345cde7dd74dfd6f1b441a7ed472496ccd29b5272b69034053a4444"
+  },
+  "id": "Xtvz2VsPLasbbLO1",
+  "tags": []
+}
